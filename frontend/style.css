@@ -1,0 +1,42 @@
+/* Styles dipindahkan dari index.html <style> block */
+
+body { 
+    font-family: Arial, sans-serif; 
+    padding: 20px; 
+}
+.container { 
+    max-width: 900px; 
+    margin: auto; 
+}
+h2 { 
+    border-bottom: 2px solid #ccc; 
+    padding-bottom: 5px; 
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-bottom: 20px; 
+}
+th, td { 
+    border: 1px solid #ddd; 
+    padding: 8px; 
+    text-align: left; 
+}
+button { 
+    padding: 10px 15px; 
+    cursor: pointer; 
+}
+.form-group { 
+    margin-bottom: 10px; 
+}
+
+/* Class baru untuk style dinamis yang tadinya diatur di app.js */
+#transaksi-status {
+    color: black; /* Default saat 'Memproses...' */
+}
+#transaksi-status.error {
+    color: red; /* Untuk pesan Gagal */
+}
+#transaksi-status.success {
+    color: green; /* Untuk pesan Sukses */
+}

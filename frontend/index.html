@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Penjualan Produk Sederhana (Soal 12)</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div class="container">
+        <h1>Aplikasi Penjualan Produk - Demo Integrasi API</h1>
+        <p>Status Koneksi: <span id="connection-status">Memuat...</span></p>
+        <hr>
+
+        <section id="dashboard">
+            <h2>1. Dashboard (Top 5 Penjualan Terbanyak)</h2>
+            <button onclick="loadDashboard()">Refresh Top Selling</button>
+            <table id="top-selling-table">
+                <thead><tr><th>Nama Produk</th><th>Total Penjualan</th></tr></thead>
+                <tbody>
+                    <tr><td colspan="2">Tekan tombol Refresh di atas...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="transaksi">
+            <h2>2. Transaksi Penjualan (Stored Procedure Transaksional)</h2>
+            <div class="form-group">
+                <label for="product-select">Produk:</label>
+                <select id="product-select" onchange="updateTransactionForm()"></select>
+            </div>
+            <div class="form-group">
+                <label for="price">Harga:</label>
+                <input type="text" id="price" value="0" readonly>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" value="1" min="1" oninput="calculateSubtotal()">
+            </div>
+            <div class="form-group">
+                <label for="subtotal">Subtotal:</label>
+                <input type="text" id="subtotal" value="0" readonly>
+            </div>
+            <button onclick="saveTransaction()">Save Transaksi</button>
+            <p id="transaksi-status"></p> 
+        </section>
+        
+        <hr>
+
+        <section id="master-data">
+            <h2>3. Master Data Produk (CRUD & Filter)</h2>
+            <div class="form-group">
+                <input type="text" id="search-input" placeholder="Cari Nama Produk">
+                <button onclick="loadMasterData(1)">Cari</button>
+                <button onclick="showCreateModal()">Tambah Baru (Demo)</button>
+            </div>
+            
+            <table id="master-data-table">
+                <thead><tr><th>Kode</th><th>Nama</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    <tr><td colspan="5">Tekan tombol Cari atau Tambah Baru...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Logika inisialisasi
+        document.addEventListener('DOMContentLoaded', () => {
+             // ASUMSI: Token JWT sudah diatur di localStorage
+            const token = localStorage.getItem('jwtToken'); 
+            if (token) {
+                document.getElementById('connection-status').innerText = 'Terkoneksi (JWT Tersedia). Server Backend harus berjalan di port 3000.';
+                loadDashboard(); 
+                loadMasterData(1); 
+                loadProductDropdown(); 
+            } else {
+                document.getElementById('connection-status').innerText = 'Belum Login. Silahkan set token JWT secara manual di localStorage.';
+            }
+        });
+    </script>
+</body>
+</html>
